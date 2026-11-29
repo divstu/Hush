@@ -28,7 +28,7 @@ struct PopoverView: View {
                 player.toggleShuffle()
             } label: {
                 Image(systemName: player.shuffle ? "shuffle.circle.fill" : "shuffle.circle")
-                    .foregroundStyle(player.shuffle ? .accentColor : .secondary)
+                    .foregroundStyle(player.shuffle ? Color.accentColor : Color.secondary)
             }
             .buttonStyle(.plain)
             .help("Shuffle")
@@ -45,7 +45,7 @@ struct PopoverView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             ProgressView(value: progress)
-                .tint(.accentColor)
+                .tint(Color.accentColor)
             HStack {
                 Text(timeString(player.currentTime))
                 Spacer()
@@ -127,7 +127,7 @@ struct PopoverView: View {
             HStack(spacing: 8) {
                 Image(systemName: isCurrent && player.isPlaying
                       ? "waveform" : "music.note")
-                    .foregroundStyle(isCurrent ? .accentColor : .secondary)
+                    .foregroundStyle(isCurrent ? Color.accentColor : Color.secondary)
                     .frame(width: 18)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(track.title)
