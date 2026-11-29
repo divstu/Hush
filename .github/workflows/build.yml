@@ -1,0 +1,31 @@
+name: Build Hush
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build and package
+        run: bash scripts/package.sh
+
+      - name: Verify bundle
+        run: |
+          test -x "Hush.app/Contents/MacOS/Hush"
+          echo "Tracks bundled:"
+          ls -la "Hush.app/Contents/Resources/Tracks" || true
+          echo "Manifest:"
+          cat "Hush.app/Contents/Resources/tracks.json"
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hush-macOS
+          path: Hush-1.0.0.zip
+          retention-days: 30
